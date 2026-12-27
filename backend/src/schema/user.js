@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 
 const userSchema = new mongoose.Schema(
   {
@@ -24,14 +25,19 @@ const userSchema = new mongoose.Schema(
         'Username must be 3-30 characters long and can only contain letters, numbers, and underscores',
       ],
     },
+    avatar: {
+      type: String,
+    },
   },
   { timestamps: true }
 );
 
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   const user = this;
-  user.avatar = `https://robohash.org/${username}`;
-  next();
+  const SALT = bcrypt.genSaltSync(9);
+  const hashedPassword = await bcrypt.hashSync(user.password, SALT);
+  user.password = hashedPassword;
+  user.avatar = `https://robohash.org/${this.username}`;
 });
 
 const User = mongoose.model('User', userSchema);

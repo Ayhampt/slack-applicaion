@@ -1,25 +1,36 @@
-export default function crudRepository() {
+export default function crudRepository(model) {
   return {
-    create: async function (data) {
-      const newDoc = await this.create(data);
+    // Create a new document
+    create: async (data) => {
+      const newDoc = await model.create(data);
       return newDoc;
     },
-    getAll: async function () {
-      const docs = await this.find();
+
+    // Get all documents
+    getAll: async () => {
+      const docs = await model.find();
       return docs;
     },
-    getById: async function (id) {
-      const doc = await this.findById(id);
+
+    // Get document by ID
+    getById: async (id) => {
+      const doc = await model.findById(id);
       return doc;
     },
-    delete: async function (id) {
-      const response = await this.findByIdAndDelete(id);
+
+    // Delete document by ID
+    delete: async (id) => {
+      const response = await model.findByIdAndDelete(id);
       return response;
     },
-    update: async function (id, data) {
-      const updatedDoc = await this.findByIdAndUpdate(id, data, {
+
+    // Update document by ID
+    update: async (id, data) => {
+      const updatedDoc = await model.findByIdAndUpdate(id, data, {
         new: true,
+        runValidators: true,
       });
+
       return updatedDoc;
     },
   };

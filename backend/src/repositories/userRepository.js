@@ -8,7 +8,7 @@ const userRepository = {
     return user;
   },
   getByUsername: async function (username) {
-    const user = await this.findOne({ username });
+    const user = await this.findOne({ username }).select('-password');
     return user;
   },
 };
