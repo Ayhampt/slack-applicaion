@@ -8,3 +8,5 @@ export const MONGODB_URI_DEV =
   process.env.MONGO_URI_DEV || process.env.MONGODB_URI_DEV;
 export const MONGODB_URI_PROD =
   process.env.MONGO_URI_PROD || process.env.MONGODB_URI_PROD;
+export const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret';
+export const JWT_EXPIRY = process.env.JWT_EXPIRY || '1h';

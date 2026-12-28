@@ -12,6 +12,8 @@ export default function crudRepository(model) {
       return docs;
     },
 
+    findOne: (query) => model.findOne(query),
+
     // Get document by ID
     getById: async (id) => {
       const doc = await model.findById(id);
