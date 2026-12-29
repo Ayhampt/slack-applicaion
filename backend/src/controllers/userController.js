@@ -1,6 +1,6 @@
 import { StatusCodes } from 'http-status-codes';
 
-import { signUpService, signInService } from '../services/userService.js';
+import { signInService,signUpService } from '../services/userService.js';
 import {
   customErrorResponse,
   internalErrorResponse,

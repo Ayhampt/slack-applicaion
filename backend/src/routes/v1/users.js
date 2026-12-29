@@ -1,7 +1,8 @@
 import express from 'express';
-import { signUp, signIn } from '../../controllers/userController.js';
+
+import { signIn,signUp } from '../../controllers/userController.js';
+import { userSignInSchema,userSignupSchema} from '../../validator/userSchema.js'
 import { validate } from '../../validator/zodValidator.js';
-import { userSignupSchema, userSignInSchema} from '../../validator/userSchema.js'
 
 const router = express.Router();
 
