@@ -5,6 +5,7 @@ import connectDB from './config/dbConfig.js';
 import { PORT } from './config/serverConfig.js';
 import apiRouter from './routes/apiRouter.js';
 
+import mailer from './config/mailConfig.js';
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

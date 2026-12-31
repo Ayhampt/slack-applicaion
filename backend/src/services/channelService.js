@@ -1,0 +1,33 @@
+import { StatusCodes } from 'http-status-codes';
+import channelRepository from '../repositories/channelRepository.js';
+import ClientError from '../utils/errors/clientError.js ';
+import { isUserMemberOfWorkspace } from './workspaceService.js';
+
+export const getChannelById = async (channelId, userId) => {
+  try {
+    const channel =
+      await channelRepository.getChannelWithWorkspaceDetails(channelId);
+    if (!channel || !channel.workspaceId) {
+      throw new ClientError({
+        message: 'channel not found with the provided id',
+        explanation: 'invalid data send from the client',
+        statusCode: StatusCodes.NOT_FOUND,
+      });
+    }
+    const isUserMemberOfWorkspace = isUserMemberOfWorkspace(
+      channel.workspaceId,
+      userId
+    );
+    if (!isUserMemberOfWorkspace) {
+      throw new ClientError({
+        message: 'User is not a member of the workspace',
+        explanation: 'User is not a member of the workspace',
+        statusCode: StatusCodes.UNAUTHORIZED,
+      });
+    }
+    return channel;
+  } catch (error) {
+    console.log('Get channel by Id service error', error);
+    throw error;
+  }
+};
