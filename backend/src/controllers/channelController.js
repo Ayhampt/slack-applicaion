@@ -1,10 +1,11 @@
+import { StatusCodes } from 'http-status-codes';
+
 import { getChannelById } from '../services/channelService.js';
 import {
-  internalErrorResponse,
   customErrorResponse,
+  internalErrorResponse,
   successResponse,
 } from '../utils/common/response.js';
-import StatusCodes from 'http-status-codes';
 export const getChannelByIdController = async (req, res) => {
   try {
     const response = await getChannelById(req.params.channelId, req.user);

@@ -1,6 +1,7 @@
 import { StatusCodes } from 'http-status-codes';
+
 import channelRepository from '../repositories/channelRepository.js';
-import ClientError from '../utils/errors/clientError.js ';
+import ClientError from '../utils/errors/clientError.js';
 import { isUserMemberOfWorkspace } from './workspaceService.js';
 
 export const getChannelById = async (channelId, userId) => {
@@ -14,11 +15,8 @@ export const getChannelById = async (channelId, userId) => {
         statusCode: StatusCodes.NOT_FOUND,
       });
     }
-    const isUserMemberOfWorkspace = isUserMemberOfWorkspace(
-      channel.workspaceId,
-      userId
-    );
-    if (!isUserMemberOfWorkspace) {
+    const isMember = isUserMemberOfWorkspace(channel.workspaceId, userId);
+    if (!isMember) {
       throw new ClientError({
         message: 'User is not a member of the workspace',
         explanation: 'User is not a member of the workspace',
